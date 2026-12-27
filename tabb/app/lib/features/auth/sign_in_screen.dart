@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:paycal/core/config/app_config.dart';
 import 'package:paycal/core/theme/app_colors.dart';
 import 'package:paycal/core/theme/app_spacing.dart';
 import 'package:paycal/core/theme/app_typography.dart';
@@ -232,22 +233,24 @@ class _SignInScreenState extends State<SignInScreen> {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.xxl),
-                  SecondaryButton(
-                    label: _busy ? 'Opening Google…' : 'Continue with Google',
-                    leading: _busy
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : SvgPicture.asset(
-                            'assets/brand/google_g.svg',
-                            width: 20,
-                            height: 20,
-                          ),
-                    onPressed: _busy ? null : _continueWithGoogle,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
+                  if (AppConfig.googleSignInAvailable) ...[
+                    SecondaryButton(
+                      label: _busy ? 'Opening Google…' : 'Continue with Google',
+                      leading: _busy
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : SvgPicture.asset(
+                              'assets/brand/google_g.svg',
+                              width: 20,
+                              height: 20,
+                            ),
+                      onPressed: _busy ? null : _continueWithGoogle,
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                  ],
                   AppTextField(
                     label: 'Email',
                     hint: 'you@example.com',

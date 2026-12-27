@@ -489,7 +489,7 @@ class _HeroCardState extends State<_HeroCard> {
             ),
             SizedBox(width: 8),
             Text(
-              'Scan to pay & split',
+              'Scan to split',
               style: AppTypography.label.copyWith(
                 color: _HomePalette.current.ink,
                 fontWeight: FontWeight.w800,
@@ -527,7 +527,7 @@ class _HeroCardState extends State<_HeroCard> {
                 await SharePlus.instance.share(
                   ShareParams(
                     text:
-                        'Pay and split with me on Tabbb — '
+                        'Split with me on Tabbb — '
                         'scan this code or open the link: '
                         'paycal://user/${PayCalRepositories.instance.currentUserId}',
                     title: 'My Tabbb code',

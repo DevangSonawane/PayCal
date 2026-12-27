@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paycal/features/auth/create_account_screen.dart';
@@ -107,5 +108,17 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: SignInScreen()));
     await tester.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('iOS offers email only, without Google sign-in', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: SignInScreen()));
+    await tester.pumpAndSettle();
+    final google = find.text('Continue with Google').evaluate().length;
+    final email = find.text('Email').evaluate().length;
+    debugDefaultTargetPlatformOverride = null;
+    expect(google, 0);
+    expect(email, greaterThan(0));
   });
 }

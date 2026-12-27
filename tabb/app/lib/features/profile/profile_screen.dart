@@ -20,7 +20,9 @@ import 'package:paycal/core/widgets/secondary_button.dart';
 import 'package:paycal/core/widgets/sticker_pill.dart';
 import 'package:paycal/core/widgets/wedge_loader.dart';
 import 'package:paycal/core/utils/party_mode.dart';
+import 'package:paycal/core/utils/external_links.dart';
 import 'package:paycal/core/utils/money.dart';
+import 'package:paycal/core/widgets/quiet_text_button.dart';
 import 'package:paycal/data/models.dart';
 import 'package:paycal/data/in_memory_repositories.dart';
 import 'package:paycal/data/repositories.dart';
@@ -168,9 +170,7 @@ class ProfileScreen extends StatelessWidget {
               'An account can only go when it is not in a crib any more. Leave '
               'the cribs below, or hand over the ones you own, and your '
               'account can be deleted.',
-              style: AppTypography.body.copyWith(
-                color: AppPalette.current.ink,
-              ),
+              style: AppTypography.body.copyWith(color: AppPalette.current.ink),
             ),
             const SizedBox(height: AppSpacing.lg),
             for (final crib in blockers) ...[
@@ -224,14 +224,14 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             owns ? 'You are the Crib Owner' : 'You are a member',
-            style: AppTypography.caption.copyWith(color: AppPalette.current.grey),
+            style: AppTypography.caption.copyWith(
+              color: AppPalette.current.grey,
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           if (owns) ...[
             SecondaryButton(
-              label: others.isEmpty
-                  ? 'Invite / Hand Over'
-                  : 'Hand Over',
+              label: others.isEmpty ? 'Invite / Hand Over' : 'Hand Over',
               onPressed: () async {
                 if (others.isEmpty) {
                   await showInviteLinkSheet(context, crib: crib);
@@ -288,7 +288,8 @@ class ProfileScreen extends StatelessWidget {
     final ok = await showConfirmSheet(
       context: context,
       title: 'Delete account?',
-      body: 'This anonymises your profile. Outstanding balances stay visible '
+      body:
+          'This anonymises your profile. Outstanding balances stay visible '
           'to others.',
       confirmLabel: 'Delete',
       destructive: true,
@@ -420,18 +421,33 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _help(BuildContext context) => _staticPop(context, 'Help', [
-    'Scan a friend\u2019s QR code to pay them or split a bill.',
-    'Flip your balance card to show your code.',
-    'Settle up from a crib menu to see the fewest transfers.',
-  ]);
+  Future<void> _help(BuildContext context) => _staticPop(
+    context,
+    'Help',
+    [
+      'Scan a friend\u2019s QR code to record a payment or split a bill.',
+      'Flip your balance card to show your code.',
+      'Settle up from a crib menu to see the fewest transfers.',
+    ],
+    links: [('Contact support', ExternalLinks.support)],
+  );
 
-  Future<void> _terms(BuildContext context) =>
-      _staticPop(context, 'Terms and Privacy', [
-        'Tabbb is a demo app; all data lives on your device.',
-        'Deleting a crib removes shared pending expenses for everyone.',
-        'Flagged expenses keep the paper trail, so nobody gaslights you.',
-      ]);
+  Future<void> _terms(BuildContext context) => _staticPop(
+    context,
+    'Terms and Privacy',
+    [
+      'Tabbb keeps a record of shared expenses. It does not hold, send or receive money.',
+      'We store your name, email, cribs, expenses, settlements and, if you allow notifications, a device token.',
+      'People in a crib can see its members, expenses and settlements. We do not sell your data or use it for ads.',
+      'Supabase hosts the data and Firebase delivers notifications. The camera is only used to scan QR codes.',
+      'Deleting your account removes your login. Shared expenses stay for the other members under \u201cRemoved member\u201d.',
+      'Deleting a crib removes shared pending expenses for everyone.',
+    ],
+    links: [
+      ('Privacy Policy', ExternalLinks.privacyPolicy),
+      ('Terms & Conditions', ExternalLinks.terms),
+    ],
+  );
 
   Future<void> _balanceBreakdown(BuildContext context) async {
     final rows = [
@@ -506,8 +522,9 @@ class ProfileScreen extends StatelessWidget {
   Future<void> _staticPop(
     BuildContext context,
     String title,
-    List<String> points,
-  ) {
+    List<String> points, {
+    List<(String, Future<void> Function(BuildContext))> links = const [],
+  }) {
     return showPopCard<void>(
       context: context,
       title: title,
@@ -534,6 +551,8 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
+          for (final (label, open) in links)
+            QuietTextButton(label: label, onPressed: () => open(context)),
         ],
       ),
       footer: PrimaryButton(
@@ -638,11 +657,10 @@ class ProfileScreen extends StatelessWidget {
                                   Flexible(
                                     child: Text(
                                       AppSettings.instance.userName,
-                                      style: AppTypography.titleSmall
-                                          .copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w800,
-                                          ),
+                                      style: AppTypography.titleSmall.copyWith(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                     ),
                                   ),
                                   if (PartyMode.instance.isOn) ...[

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:paycal/core/config/app_config.dart';
 import 'package:paycal/core/theme/app_colors.dart';
 import 'package:paycal/core/theme/app_spacing.dart';
 import 'package:paycal/core/theme/app_typography.dart';
@@ -209,46 +210,50 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           ),
                         ),
                         SizedBox(height: AppSpacing.xxl),
-                        SizedBox(
-                          width: double.infinity,
-                          height: AppSpacing.buttonHeight,
-                          child: ElevatedButton(
-                            onPressed: _saving ? null : _continueWithGoogle,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppPalette.current.surface,
-                              foregroundColor: AppPalette.current.ink,
-                              disabledBackgroundColor: AppPalette.current.chip,
-                              disabledForegroundColor: AppPalette.current.grey,
-                              elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(24),
-                                side: BorderSide(
-                                  color: AppPalette.current.ink,
-                                  width: 1.5,
-                                ),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/brand/google_g.svg',
-                                  width: 21,
-                                  height: 21,
-                                ),
-                                const SizedBox(width: AppSpacing.md),
-                                Text(
-                                  'Continue with Google',
-                                  style: AppTypography.label.copyWith(
+                        if (AppConfig.googleSignInAvailable) ...[
+                          SizedBox(
+                            width: double.infinity,
+                            height: AppSpacing.buttonHeight,
+                            child: ElevatedButton(
+                              onPressed: _saving ? null : _continueWithGoogle,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppPalette.current.surface,
+                                foregroundColor: AppPalette.current.ink,
+                                disabledBackgroundColor:
+                                    AppPalette.current.chip,
+                                disabledForegroundColor:
+                                    AppPalette.current.grey,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(24),
+                                  side: BorderSide(
                                     color: AppPalette.current.ink,
-                                    fontWeight: FontWeight.w800,
+                                    width: 1.5,
                                   ),
                                 ),
-                              ],
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    'assets/brand/google_g.svg',
+                                    width: 21,
+                                    height: 21,
+                                  ),
+                                  const SizedBox(width: AppSpacing.md),
+                                  Text(
+                                    'Continue with Google',
+                                    style: AppTypography.label.copyWith(
+                                      color: AppPalette.current.ink,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
+                          const SizedBox(height: AppSpacing.md),
+                        ],
                         PrimaryButton(
                           label: 'Continue with email',
                           onPressed: _continue,

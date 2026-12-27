@@ -3,8 +3,10 @@ import 'package:paycal/core/config/app_config.dart';
 import 'package:paycal/core/theme/app_colors.dart';
 import 'package:paycal/core/theme/app_spacing.dart';
 import 'package:paycal/core/theme/app_typography.dart';
+import 'package:paycal/core/utils/external_links.dart';
 import 'package:paycal/core/widgets/pinstripe_rules.dart';
 import 'package:paycal/core/widgets/primary_button.dart';
+import 'package:paycal/core/widgets/quiet_text_button.dart';
 import 'package:paycal/core/widgets/text_fx.dart';
 import 'package:paycal/features/auth/sign_in_screen.dart';
 import 'package:paycal/features/onboarding/product_tour_screen.dart';
@@ -113,11 +115,23 @@ class WelcomeScreen extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  'By continuing you agree to our Terms and Privacy Policy',
+                  'By continuing you agree to our',
                   style: AppTypography.caption.copyWith(
                     color: AppPalette.current.grey,
                   ),
-                  textAlign: TextAlign.center,
+                ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    QuietTextButton(
+                      label: 'Terms',
+                      onPressed: () => ExternalLinks.terms(context),
+                    ),
+                    QuietTextButton(
+                      label: 'Privacy Policy',
+                      onPressed: () => ExternalLinks.privacyPolicy(context),
+                    ),
+                  ],
                 ),
                 SizedBox(height: AppSpacing.lg),
               ],

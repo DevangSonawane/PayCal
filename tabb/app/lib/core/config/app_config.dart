@@ -1,4 +1,15 @@
+import 'package:flutter/foundation.dart';
+
 class AppConfig {
+  /// Whether Google sign-in is offered.
+  ///
+  /// App Review guideline 4.8 only allows a third-party login on iOS next to
+  /// an equivalent privacy-preserving one (Sign in with Apple). Until that is
+  /// configured, iOS uses the app's own email accounts. Members who joined
+  /// with Google set a password at sign-up and can use it here.
+  static bool get googleSignInAvailable =>
+      kIsWeb || defaultTargetPlatform != TargetPlatform.iOS;
+
   static const String appName = 'Tabbb';
   static const int minimumAge = 18;
   static const String defaultCurrency = 'INR';
@@ -39,6 +50,12 @@ class AppConfig {
   /// Seven days is the product default for v1. The expiry is stored on the
   /// invitation itself, so changing this only affects newly created links.
   static const Duration invitationLifetime = Duration(days: 7);
+
+  static const String privacyPolicyUrl =
+      'https://tabbb.asynk.in/privacy-policy.html';
+  static const String termsUrl =
+      'https://tabbb.asynk.in/terms-and-conditions.html';
+  static const String supportEmail = 'officialaniketjha@gmail.com';
 
   /// The custom scheme that carries invitation tokens.
   static const String inviteScheme = 'paycal';
